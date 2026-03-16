@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>القائمة الرئيسية | العيادة الذكية</title>
+
+        <link rel="stylesheet" href="../assets/css/sec-main.css" />
+    </head>
+    <body>
+        <div class="header">
+            <h2 style="margin: 0">👩‍💻 الاستقبال - القائمة الرئيسية</h2>
+            <div>
+                <span id="welcome-text">أهلاً بك...</span>
+                <button id="logout-btn" class="logout-btn">تسجيل خروج</button>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <a href="sec-book.html" class="menu-card">
+                <span class="menu-icon">📅</span>
+                <h3 class="menu-title">حجز استشارة (موعد)</h3>
+                <p class="menu-desc">حجز موعد لمريض مسجل مسبقاً في النظام.</p>
+            </a>
+
+            <a href="sec-add-patient.html" class="menu-card">
+                <span class="menu-icon">➕</span>
+                <h3 class="menu-title">فتح ملف مريض جديد</h3>
+                <p class="menu-desc">
+                    تسجيل بيانات مريض يزور العيادة لأول مرة.
+                </p>
+            </a>
+
+            <a href="sec-waiting.html" class="menu-card">
+                <span class="menu-icon">📋</span>
+                <h3 class="menu-title">شاشة الانتظار</h3>
+                <p class="menu-desc">
+                    متابعة المرضى المنتظرين والحالات المكتملة.
+                </p>
+            </a>
+
+            <a href="patient-waiting.html" target="_blank" class="menu-card">
+                <span class="menu-icon">📺</span>
+                <h3 class="menu-title">تشغيل شاشة العرض</h3>
+                <p class="menu-desc">
+                    فتح نافذة المراجعين لعرضها على شاشة صالة الانتظار.
+                </p>
+            </a>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/sec-main.js"></script>
+    </body>
+</html>

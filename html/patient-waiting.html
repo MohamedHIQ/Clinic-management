@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>شاشة المراجعين | قائمة الانتظار</title>
+        <link rel="stylesheet" href="../assets/css/patient-waiting.css" />
+    </head>
+    <body>
+        <div class="dashboard-container">
+            <header class="top-header">
+                <div>
+                    <h2>🏥 قائمة الانتظار الحالية</h2>
+                    <p style="color: #7f8c8d; font-size: 16px">
+                        يرجى الانتباه لرقم دورك وحالة الكشف
+                    </p>
+                </div>
+                <div
+                    id="clock"
+                    style="
+                        font-size: 24px;
+                        font-weight: bold;
+                        color: #2c3e50;
+                        font-family: monospace;
+                    "
+                >
+                    00:00
+                </div>
+            </header>
+
+            <div class="table-container">
+                <table id="waiting-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الدور</th>
+                            <th>اسم المراجع</th>
+                            <th>الحالة</th>
+                            <th>وقت التسجيل</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="text-align: center">
+                                جارٍ تحميل القائمة... ⏳
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/patient-waiting.js"></script>
+    </body>
+</html>

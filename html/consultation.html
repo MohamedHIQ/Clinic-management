@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>غرفة المعاينة | العيادة الذكية</title>
+        <link rel="stylesheet" href="../assets/css/consultation.css" />
+    </head>
+    <body>
+        <div class="header">
+            <h2 style="margin: 0">🩺 غرفة المعاينة الطبية</h2>
+            <a href="dashboard-doc.html" class="back-btn"
+                >العودة للوحة التحكم</a
+            >
+        </div>
+
+        <div class="patient-info-card">
+            <h3>بيانات المريض الحالي</h3>
+            <p id="patient-details">جارٍ تحميل بيانات المريض...</p>
+        </div>
+
+        <div class="history-card">
+            <h3 class="history-title">📜 السجلات الطبية السابقة</h3>
+            <div id="previous-records">
+                <p style="color: #7f8c8d">جارٍ البحث عن زيارات سابقة...</p>
+            </div>
+        </div>
+
+        <div class="consultation-form">
+            <form id="medical-form">
+                <div class="form-group">
+                    <label for="diagnosis">التشخيص الطبي (Diagnosis):</label>
+                    <textarea
+                        id="diagnosis"
+                        required
+                        placeholder="اكتب تشخيص الحالة هنا..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="prescription"
+                        >الوصفة الطبية (Prescription):</label
+                    >
+                    <textarea
+                        id="prescription"
+                        required
+                        placeholder="اكتب الأدوية والجرعات هنا..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية (اختياري):</label>
+                    <textarea
+                        id="notes"
+                        placeholder="أي ملاحظات أخرى..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="save-btn" class="submit-btn">
+                    حفظ وإنهاء المعاينة
+                </button>
+            </form>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/consultation.js"></script>
+    </body>
+</html>

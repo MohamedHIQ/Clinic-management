@@ -1,0 +1,86 @@
+/* إعدادات عامة */
+body {
+    background-color: #f4f7f6;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* الترويسة */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 25px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.top-header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 28px;
+}
+
+/* الجدول */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 20px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+    font-size: 20px; /* خط كبير ومقروء للمراجعين */
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #7f8c8d;
+    font-size: 22px;
+}
+
+tbody tr {
+    transition: background-color 0.3s;
+}
+
+/* تمييز المريض الذي بالداخل حالياً */
+tbody tr.active-patient {
+    background-color: #e8f8f5;
+    border-right: 5px solid #2ecc71;
+}
+
+/* شارات الحالة (Badges) */
+.badge {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    display: inline-block;
+}
+.badge.pending {
+    background: #f39c12;
+}
+.badge.progress {
+    background: #3498db;
+}
+.badge.completed {
+    background: #2ecc71;
+}

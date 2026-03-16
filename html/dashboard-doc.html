@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>لوحة تحكم الطبيب | العيادة الذكية</title>
+        <link rel="stylesheet" href="../assets/css/dashboard.css" />
+    </head>
+    <body>
+        <div class="header">
+            <h2 style="margin: 0">👨‍⚕️ نظام العيادة - شاشة الطبيب</h2>
+            <div>
+                <span id="welcome-text">أهلاً بك...</span>
+                <button id="logout-btn" class="logout-btn">تسجيل خروج</button>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card bg-blue">
+                <h4>انتظار اليوم</h4>
+                <span id="stat-pending">0</span>
+            </div>
+            <div class="stat-card bg-green">
+                <h4>اكتمل اليوم</h4>
+                <span id="stat-completed">0</span>
+            </div>
+            <div class="stat-card bg-purple">
+                <h4>إجمالي الشهر</h4>
+                <span id="stat-month">0</span>
+            </div>
+            <div class="stat-card bg-dark">
+                <h4>الشهر السابق</h4>
+                <span id="stat-last-month">0</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <h3>📋 قائمة الانتظار لليوم</h3>
+            <table id="queue-table">
+                <thead>
+                    <tr>
+                        <th>رقم الدور</th>
+                        <th>الحالة</th>
+                        <th>اسم المريض</th>
+                        <th>الجنس</th>
+                        <th>فصيلة الدم</th>
+                        <th>الحساسية</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/dashboard-doc.js"></script>
+    </body>
+</html>

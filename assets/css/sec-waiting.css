@@ -1,0 +1,149 @@
+/* إعدادات عامة */
+body {
+    background-color: #f4f7f6;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* الترويسة */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.top-header h2 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.back-btn {
+    background: #ecf0f1;
+    color: #2c3e50;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #bdc3c7;
+}
+
+/* الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #ccc;
+}
+
+.stat-card.pending {
+    border-top-color: #f39c12;
+}
+.stat-card.progress {
+    border-top-color: #3498db;
+}
+.stat-card.completed {
+    border-top-color: #2ecc71;
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #7f8c8d;
+}
+
+.stat-number {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* الجدول */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+}
+
+tbody tr:hover {
+    background-color: #f1f2f6;
+}
+
+/* شارات الحالة (Badges) */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+.badge.pending {
+    background: #f39c12;
+}
+.badge.progress {
+    background: #3498db;
+}
+.badge.completed {
+    background: #2ecc71;
+}
+
+/* زر الإلغاء */
+.cancel-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.cancel-btn:hover {
+    background: #c0392b;
+}
+.cancel-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}

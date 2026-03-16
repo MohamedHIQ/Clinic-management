@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>شاشة الانتظار | العيادة الذكية</title>
+        <link rel="stylesheet" href="../assets/css/sec-waiting.css" />
+    </head>
+    <body>
+        <div class="dashboard-container">
+            <header class="top-header">
+                <div>
+                    <h2>📋 شاشة متابعة المرضى (قائمة الانتظار لليوم)</h2>
+                    <p style="color: #7f8c8d; font-size: 14px">
+                        يتم تحديث هذه القائمة تلقائياً مع حركة الطبيب ⚡
+                    </p>
+                </div>
+                <a href="sec-main.html" class="back-btn">🔙 العودة للرئيسية</a>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card pending">
+                    <h3>⏳ في الانتظار</h3>
+                    <p id="count-pending" class="stat-number">0</p>
+                </div>
+                <div class="stat-card progress">
+                    <h3>🩺 بالداخل (عند الطبيب)</h3>
+                    <p id="count-progress" class="stat-number">0</p>
+                </div>
+                <div class="stat-card completed">
+                    <h3>✅ المكتملين اليوم</h3>
+                    <p id="count-completed" class="stat-number">0</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="waiting-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الدور</th>
+                            <th>اسم المريض</th>
+                            <th>الحالة</th>
+                            <th>وقت الحجز</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" style="text-align: center">
+                                جارٍ تحميل القائمة... ⏳
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/sec-waiting.js"></script>
+    </body>
+</html>
