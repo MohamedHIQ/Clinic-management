@@ -36,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const userId = authData.user.id;
 
                 // 2. جلب بيانات المستخدم لمعرفة صلاحياته (هل هو طبيب أم سكرتير؟)
-                // تأكد من أن اسم الجدول هو Users (حسب رسمتك السابقة)
                 const { data: userData, error: userError } = await db
                     .from("users")
                     .select("role, full_name")
@@ -48,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // حفظ اسم المستخدم للترحيب به
                 localStorage.setItem("clinic_user_name", userData.full_name);
 
-                // 3. التوجيه الذكي بناءً على الصلاحية
+                // 3. التوجيه الذكي بناء على الصلاحية
                 if (userData.role === "secretary" || userData.role === "sec") {
                     // هندسة الربط: جلب رقم الطبيب المرتبط بهذا السكرتير
                     const { data: secData, error: secError } = await db

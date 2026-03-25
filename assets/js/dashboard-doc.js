@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // 2. عرض اسم الطبيب وجلب المعرف الخاص به (مهم جداً للفلترة)
     const doctorName = localStorage.getItem("clinic_user_name");
-    const doctorId = localStorage.getItem("doctor_id"); // 👈 جلبنا رقم الطبيب
+    const doctorId = localStorage.getItem("doctor_id"); // جلب id الطبيب
 
     if (doctorName) {
         document.getElementById("welcome-text").innerText =
@@ -24,7 +24,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!doctorId) {
         console.error("لم يتم العثور على معرف الطبيب في الذاكرة.");
-        // يمكنك إظهار رسالة خطأ هنا إذا رغبت
     }
 
     // 3. برمجة زر تسجيل الخروج
@@ -42,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
     async function fetchQueue() {
         const tbody = document.querySelector("#queue-table tbody");
-        if (!tbody || !doctorId) return; // تأكدنا من وجود رقم الطبيب
+        if (!tbody || !doctorId) return; // تأكد من وجود رقم الطبيب
 
         try {
             const now = new Date();
@@ -70,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 59,
             ).toISOString();
 
-            // 🎯 التعديل الأهم: جلب قائمة الانتظار لليوم ولهذا الطبيب تحديداً
+            //  جلب قائمة الانتظار لليوم لهذا الطبيب تحديدا
             const { data, error } = await db
                 .from("appointments")
                 .select(
@@ -79,7 +78,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     patients (full_name, gender, blood_type, allergies)
                 `,
                 )
-                .eq("doctor_id", doctorId) // 👈 السر هنا
+                .eq("doctor_id", doctorId)
                 .in("status", ["pending", "in_progress"])
                 .gte("created_at", startOfToday)
                 .order("sequence", { ascending: true });
@@ -95,7 +94,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const { count: todayDone } = await db
                 .from("appointments")
                 .select("*", { count: "exact", head: true })
-                .eq("doctor_id", doctorId) // 👈 إحصائياته هو فقط
+                .eq("doctor_id", doctorId) //  إحصائياته هو فقط
                 .eq("status", "completed")
                 .gte("created_at", startOfToday);
             document.getElementById("stat-completed").innerText =
@@ -104,7 +103,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const { count: monthCount } = await db
                 .from("appointments")
                 .select("*", { count: "exact", head: true })
-                .eq("doctor_id", doctorId) // 👈 إحصائياته هو فقط
+                .eq("doctor_id", doctorId) //  إحصائياته هو فقط
                 .eq("status", "completed")
                 .gte("created_at", startOfCurrentMonth);
             if (document.getElementById("stat-month")) {
@@ -115,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const { count: lastMonthCount } = await db
                 .from("appointments")
                 .select("*", { count: "exact", head: true })
-                .eq("doctor_id", doctorId) // 👈 إحصائياته هو فقط
+                .eq("doctor_id", doctorId) //  إحصائياته هو فقط
                 .eq("status", "completed")
                 .gte("created_at", startOfLastMonth)
                 .lte("created_at", endOfLastMonth);

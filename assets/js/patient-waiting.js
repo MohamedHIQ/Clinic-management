@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (error) throw error;
 
-            // 🎯 السحر هنا: فلترة البيانات لإخفاء المرضى المكتملين من شاشة العرض
+            //   فلترة البيانات لإخفاء المرضى المكتملين من شاشة العرض
             const activePatients = data.filter((a) => a.status !== "completed");
 
             tbody.innerHTML = "";
@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             activePatients.forEach((appointment) => {
                 const patientName = appointment.patients?.full_name || "مريض";
+                //ترجمة الوقت لصيغة مفهومة
                 const timeStr = new Date(
                     appointment.created_at,
                 ).toLocaleTimeString("ar-EG", {

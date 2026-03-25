@@ -50,18 +50,27 @@ document.addEventListener("DOMContentLoaded", async () => {
             // 4. إذا تم العثور على مريض واحد أو أكثر (تشابه أسماء)
             let html = `<p style="text-align:right; font-size:13px; color:#555;">نتائج البحث المتطابقة (${patients.length}):</p>`;
 
+            //   إضافة زر التعديل بجانب زر الحجز
             patients.forEach((p) => {
                 const birthDate = p.birth_date
                     ? new Date(p.birth_date).toLocaleDateString("ar-EG")
                     : "غير مسجل";
                 html += `
-                    <div class="patient-card">
+                    <div class="patient-card" style="display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
                         <div class="patient-info">
-                            <strong>${p.full_name}</strong>
-                            <small>📅 تاريخ الميلاد: ${birthDate}</small> | 
-                            <small>📞 الهاتف: ${p.phone || "غير مسجل"}</small>
+                            <strong style="font-size: 18px; color: #2c3e50;">${p.full_name}</strong>
+                            <small style="color: #7f8c8d;">📅 تاريخ الميلاد: ${birthDate}</small> | 
+                            <small style="color: #7f8c8d;">📞 الهاتف: ${p.phone || "غير مسجل"}</small>
                         </div>
-                        <button class="book-now-btn" onclick="confirmBooking('${p.patient_id}', '${p.full_name}')">حجز موعد</button>
+                        <div class="action-buttons" style="display: flex; gap: 10px;">
+                            <button onclick="window.location.href='sec-edit-patient.html?id=${p.patient_id}'" style="background: #f39c12; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                                تعديل 
+                            </button>
+                            
+                            <button class="book-now-btn" onclick="confirmBooking('${p.patient_id}', '${p.full_name}')" style="background: #2ecc71; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                                حجز 📅
+                            </button>
+                        </div>
                     </div>
                 `;
             });
@@ -92,7 +101,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // جلب معرف الطبيب المرتبط بهذا السكرتير من الذاكرة
         const doctorId = localStorage.getItem("doctor_id");
 
-        // حماية هندسية: التحقق من وجود ربط مع طبيب
+        //  التحقق من وجود ربط مع طبيب
         if (!doctorId) {
             alert(
                 "❌ حسابك كسكرتير غير مرتبط بأي طبيب! يرجى مراجعة مدير النظام.",
@@ -101,7 +110,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         try {
-            // 🎯 السحر الهندسي: حساب رقم الدور لهذا اليوم فقط
+            //   حساب رقم الدور لهذا اليوم فقط
             const startOfToday = new Date();
             startOfToday.setHours(0, 0, 0, 0);
             const startIso = startOfToday.toISOString();
@@ -110,13 +119,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                 .from("appointments")
                 .select("sequence")
                 .eq("doctor_id", doctorId)
+                //اكبر من او يساوي بداية اليوم لتصفير الادوار يومياً
                 .gte("created_at", startIso)
                 .order("sequence", { ascending: false })
                 .limit(1);
 
             if (seqError) throw seqError;
 
-            let newSequence = 1; // نفترض أنه المريض الأول لليوم
+            let newSequence = 1; // نفترض انه المريض الاول لليوم
             if (todayAppointments && todayAppointments.length > 0) {
                 newSequence = (todayAppointments[0].sequence || 0) + 1; // زيادة الرقم السابق بـ 1
             }
@@ -127,7 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     patient_id: patientId,
                     doctor_id: doctorId,
                     status: "pending",
-                    sequence: newSequence, // 👈 إرسال رقم الدور المحسوب
+                    sequence: newSequence, //  إرسال رقم الدور المحسوب
                 },
             ]);
 

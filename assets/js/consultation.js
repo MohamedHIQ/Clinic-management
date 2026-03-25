@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     try {
-        // 2. جلب بيانات المريض + الـ patient_id (ضروري للبحث عن تاريخه)
+        // 2. جلب بيانات المريض + ال patient_id (ضروري للبحث عن تاريخه)
         const { data: appData, error: appError } = await db
             .from("appointments")
             .select(
@@ -53,11 +53,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                     created_at,
                     diagnosis,
                     prescription,
+                    
                     appointments!inner(patient_id)
                 `,
+                    // تأكد من جلب السجلات الخاصة بهذا المريض فقط
                 )
                 .eq("appointments.patient_id", patientId)
-                // لا نريد عرض الزيارة الحالية إذا تم حفظها بالخطأ، فقط القديم
+                //نرتب السجلات تنازلياً.
                 .order("created_at", { ascending: false });
 
             if (error) throw error;

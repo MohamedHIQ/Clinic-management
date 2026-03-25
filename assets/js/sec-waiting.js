@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("count-progress").innerText = inProgress;
             document.getElementById("count-completed").innerText = completed;
 
-            // 🎯 السحر هنا: فلترة البيانات لإخفاء المرضى المكتملين من الجدول السفلي
+            //   فلترة البيانات لإخفاء المرضى المكتملين من الجدول السفلي
             const activeData = data.filter((a) => a.status !== "completed");
 
             // بناء الجدول
@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             if (error) throw error;
 
-            // 🎯 السطر السحري تم وضعه هنا ليعمل بعد نجاح الحذف مباشرة
+            //   بعد نجاح الحذف مباشرة
             fetchWaitingList();
         } catch (err) {
             console.error("Error deleting:", err);

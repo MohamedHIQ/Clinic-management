@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // 2. السحر الهندسي: قراءة الرابط لملء البيانات تلقائياً
+    // 2.  قراءة الرابط لملء البيانات تلقائيا
     const urlParams = new URLSearchParams(window.location.search);
     const passedName = urlParams.get("name");
     const passedGender = urlParams.get("gender");
@@ -35,7 +35,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const fullName = document.getElementById("fullName").value.trim();
         const gender = document.getElementById("gender").value;
         const birth_date = document.getElementById("birth_date").value;
-        const phone = document.getElementById("phone").value.trim();
+        const phone = document
+            .getElementById("phone")
+            .value.replaceAll(" ", "");
         const bloodType = document.getElementById("bloodType").value;
         const allergies = document.getElementById("allergies").value.trim();
 
@@ -48,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 {
                     full_name: fullName,
                     gender: gender,
-                    birth_date: birth_date, // تأكدنا من إضافته للجدول سابقاً
+                    birth_date: birth_date,
                     phone: phone,
                     blood_type: bloodType || null,
                     allergies: allergies || null,
