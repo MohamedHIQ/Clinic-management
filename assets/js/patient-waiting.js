@@ -3,6 +3,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     /** @type {import('@supabase/supabase-js').SupabaseClient} */
     const db = window.db;
 
+    const {
+        data: { session },
+    } = await db.auth.getSession();
+    if (!session) {
+        window.location.href = "login.html";
+        return;
+    }
+
     // 1. تشغيل الساعة الرقمية للمراجعين
     setInterval(() => {
         const now = new Date();

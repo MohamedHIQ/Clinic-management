@@ -1,5 +1,9 @@
+admin1@example.com
 doctor1@example.com
 doctor2@example.com
 secretary1@example.com
 secretary2@example.com
 كلمة المرور admin
+secretary3@example.com
+admin00
+https://mohamedhiq.github.io/Clinic-management/

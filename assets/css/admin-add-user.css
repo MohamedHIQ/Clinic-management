@@ -1,0 +1,9 @@
+/* إخفاء حقل التخصص برمجياً عند الحاجة */
+.hidden {
+    display: none !important;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+}

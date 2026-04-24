@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>إعدادات النظام | الإدارة العليا</title>
+
+        <link rel="stylesheet" href="../assets/css/admin-doctors.css" />
+        <link rel="stylesheet" href="../assets/css/admin-dashboard.css" />
+    </head>
+    <body>
+        <div class="header">
+            <h2>⚙️ إعدادات النظام وإدارة الصلاحيات</h2>
+            <button
+                onclick="window.location.href = 'admin-main.html'"
+                class="btn-back"
+            >
+                العودة للرئيسية
+            </button>
+        </div>
+
+        <div class="settings-grid">
+            <div class="setting-card">
+                <h3>🖥️ مراقبة الخوادم (Server Monitor)</h3>
+                <p>
+                    حالة قاعدة البيانات:
+                    <span
+                        id="db-status"
+                        style="color: #7f8c8d; font-weight: bold"
+                        >جارِ الفحص... ⏳</span
+                    >
+                </p>
+                <p>استجابة السيرفر (Ping): <span id="ping-time">--</span></p>
+            </div>
+
+            <div class="setting-card">
+                <h3>🛡️ جدار الحماية والأمان</h3>
+                <p>
+                    تشفير البيانات: <span style="color: #2ecc71">نشط 🔒</span>
+                </p>
+                <p>
+                    قواعد الأمان (RLS):
+                    <span style="color: #2ecc71">مفعلة</span>
+                </p>
+                <p>النسخ الاحتياطي: تلقائي</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>👥 إدارة المستخدمين وحسابات النظام</h3>
+            </div>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="🔍 ابحث بالاسم، البريد، أو الـ ID..."
+                />
+                <button id="search-btn" class="btn-search">بحث</button>
+                <button id="reset-btn" class="btn-reset hidden">إلغاء</button>
+            </div>
+
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>الاسم الكامل</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الصلاحية</th>
+                        <th>الحالة</th>
+                        <th>تاريخ الإنشاء</th>
+                        <th>معرف الحساب (ID)</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="8" class="loading-msg">
+                            جارٍ جلب البيانات... ⏳
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-container">
+            <div>
+                <label for="page-select">رقم الصفحة:</label>
+                <select id="page-select">
+                    <option value="1">الصفحة 1</option>
+                </select>
+            </div>
+            <div id="total-count-text">إجمالي النتائج: 0</div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/admin-dashboard.js"></script>
+    </body>
+</html>

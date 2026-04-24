@@ -1,8 +1,8 @@
 // @ts-nocheck
-// داخل ملف auth.js
-
 document.addEventListener("DOMContentLoaded", () => {
+    /** @type {import('@supabase/supabase-js').SupabaseClient} */
     const db = window.db;
+
     const loginBtn = document.getElementById("loginBtn");
     const errorMsg = document.getElementById("errorMsg");
 
@@ -35,24 +35,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const userId = authData.user.id;
 
-                // 2. جلب بيانات المستخدم لمعرفة صلاحياته (هل هو طبيب أم سكرتير؟)
+                // 2. جلب بيانات المستخدم (بما فيها الحالة status 🎯)
                 const { data: userData, error: userError } = await db
                     .from("users")
-                    .select("role, full_name")
+                    .select("role, full_name, status")
                     .eq("user_id", userId)
                     .single();
 
                 if (userError) throw userError;
 
+                //  3. التحقق من حالة الحساب (مفعل أم معطل)
+                if (userData.status === "disabled") {
+                    await db.auth.signOut(); // تسجيل خروج فوري لطرده من النظام
+                    throw new Error("account_disabled"); // رمي خطأ مخصص ليتم التقاطه في الأسفل
+                }
+
                 // حفظ اسم المستخدم للترحيب به
                 localStorage.setItem("clinic_user_name", userData.full_name);
 
-                // 3. التوجيه الذكي بناء على الصلاحية
-                if (userData.role === "secretary" || userData.role === "sec") {
-                    // هندسة الربط: جلب رقم الطبيب المرتبط بهذا السكرتير
+                // 4. التوجيه الذكي بناء على الصلاحية
+                if (userData.role === "admin") {
+                    const { data: adminData, error: adminError } = await db
+                        .from("admins")
+                        .select("admin_id")
+                        .eq("user_id", userId)
+                        .single();
+
+                    if (adminError || !adminData) {
+                        throw new Error(
+                            "حساب الإدارة هذا غير موجود في جدول المديرين.",
+                        );
+                    }
+
+                    localStorage.setItem("admin_id", adminData.admin_id);
+                    window.location.href = "admin-main.html";
+                }
+                // مسار السكرتير (Secretary)
+                else if (
+                    userData.role === "secretary" ||
+                    userData.role === "sec"
+                ) {
                     const { data: secData, error: secError } = await db
-                        .from("secretaries") // تأكد من اسم الجدول
-                        .select("doctor_id")
+                        .from("secretaries")
+                        .select("secretary_id, doctor_id")
                         .eq("user_id", userId)
                         .single();
 
@@ -62,17 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
                     }
 
-                    // 🎯 الهدف تحقق: حفظ رقم الطبيب في الذاكرة
+                    localStorage.setItem("secretary_id", secData.secretary_id);
                     localStorage.setItem("doctor_id", secData.doctor_id);
-
                     window.location.href = "sec-main.html";
-                } else if (
-                    userData.role === "doctor" ||
-                    userData.role === "dr"
-                ) {
-                    // إذا كان طبيباً، نجلب الـ doctor_id الخاص به هو شخصياً
+                }
+                // مسار الطبيب (Doctor)
+                else if (userData.role === "doctor" || userData.role === "dr") {
                     const { data: docData, error: docError } = await db
-                        .from("doctors") // تأكد من اسم الجدول
+                        .from("doctors")
                         .select("doctor_id")
                         .eq("user_id", userId)
                         .single();
@@ -84,8 +106,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             } catch (error) {
                 console.error("Login error:", error);
-                errorMsg.innerText =
-                    "❌ البريد الإلكتروني أو كلمة المرور غير صحيحة، أو توجد مشكلة في إعدادات الحساب.";
+
+                //  عرض رسالة مخصصة إذا كان الحساب معطلاً
+                if (error.message === "account_disabled") {
+                    errorMsg.innerText =
+                        "❌ عذراً، هذا الحساب معطل حالياً. يرجى مراجعة إدارة النظام.";
+                } else {
+                    errorMsg.innerText =
+                        "البريد الإلكتروني أو كلمة المرور غير صحيحة، أو توجد مشكلة في إعدادات الحساب.";
+                }
             } finally {
                 loginBtn.innerText = "تسجيل الدخول";
                 loginBtn.disabled = false;

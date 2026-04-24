@@ -100,6 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // جلب معرف الطبيب المرتبط بهذا السكرتير من الذاكرة
         const doctorId = localStorage.getItem("doctor_id");
+        const secretaryId = localStorage.getItem("secretary_id");
 
         //  التحقق من وجود ربط مع طبيب
         if (!doctorId) {
@@ -136,6 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 {
                     patient_id: patientId,
                     doctor_id: doctorId,
+                    secretary_id: secretaryId,
                     status: "pending",
                     sequence: newSequence, //  إرسال رقم الدور المحسوب
                 },

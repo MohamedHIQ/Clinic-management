@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>إضافة حساب جديد | الإدارة العليا</title>
+        <link rel="stylesheet" href="../assets/css/sec-add-patient.css" />
+        <link rel="stylesheet" href="../assets/css/admin-add-user.css" />
+    </head>
+    <body>
+        <div class="form-container">
+            <h2 class="form-title" style="color: #1a2a6c">إنشاء حساب جديد</h2>
+
+            <form id="add-user-form">
+                <div class="form-group">
+                    <label for="email"
+                        >البريد الإلكتروني (للتواصل والدخول):</label
+                    >
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@clinic.com"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">كلمة المرور:</label>
+                    <input type="password" id="password" required />
+                </div>
+
+                <hr
+                    style="
+                        margin: 20px 0;
+                        border: 0;
+                        border-top: 1px solid #eee;
+                    "
+                />
+
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل:</label>
+                    <input type="text" id="fullName" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="role">نوع الحساب (الرتبة):</label>
+                    <select id="role" required>
+                        <option value="doctor">طبيب (Doctor)</option>
+                        <option value="secretary">سكرتارية (Secretary)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="spec-group">
+                    <label for="specialization"
+                        >التخصص الطبي (إجباري للطبيب):</label
+                    >
+                    <input
+                        type="text"
+                        id="specialization"
+                        placeholder="مثلاً: قلب وأوعية دموية"
+                    />
+                </div>
+
+                <div class="form-group hidden" id="doctor-link-group">
+                    <label for="linkedDoctorId"
+                        >معرف الطبيب المسؤل (Doctor ID):</label
+                    >
+                    <input
+                        type="text"
+                        id="linkedDoctorId"
+                        placeholder="الصق الـ ID الخاص بالطبيب هنا (UUID)..."
+                    />
+                    <small style="color: #7f8c8d; font-size: 11px"
+                        >* يجب الحصول على المعرف من صفحة "إدارة
+                        الدكاترة".</small
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">الجنس:</label>
+                    <select id="gender" required>
+                        <option value="m">ذكر</option>
+                        <option value="f">أنثى</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthDate">تاريخ الميلاد:</label>
+                    <input type="date" id="birthDate" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" required />
+                </div>
+
+                <button
+                    type="submit"
+                    id="submit-btn"
+                    class="submit-btn"
+                    style="background: #1a2a6c"
+                >
+                    إنشاء الحساب
+                </button>
+
+                <a
+                    href="admin-main.html"
+                    class="back-link"
+                    style="color: #1a2a6c"
+                    >🔙 العودة للقائمة الرئيسية</a
+                >
+            </form>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/admin-add-user.js"></script>
+    </body>
+</html>

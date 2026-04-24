@@ -1,0 +1,271 @@
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #eef2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(#1a2a6c);
+    color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-bottom: 4px solid #f39c12;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.btn-back {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background: #ffffff;
+    color: #1a2a6c;
+}
+
+.table-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.table-header {
+    margin-bottom: 20px;
+    color: #112b3c;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 10px;
+}
+
+.table-header h3 {
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* text-align: right; */
+    min-width: 1000px; /* 🎯 تمت زيادتها لاستيعاب العمود الجديد */
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eef2f5;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+td {
+    color: #34495e;
+    font-size: 14px;
+}
+
+tr:hover {
+    background-color: #f1f4f8;
+}
+
+/* شارات خاصة */
+/* .id-badge {
+    background: #eef2f5;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #7f8c8d;
+} */
+
+.spec-badge {
+    background: #e1f5fe;
+    color: #0288d1;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.loading-msg {
+    text-align: center;
+    color: #7f8c8d;
+    font-weight: bold;
+    padding: 30px !important;
+}
+
+.btn-edit {
+    background: #0fc602;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-edit:hover {
+    background: #0dab02;
+    transform: scale(1.05);
+}
+/*   شريط الترقيم */
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eef2f5;
+}
+
+.pagination-container label {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+#page-select {
+    padding: 8px 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #f8fafc;
+    color: #112b3c;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+#page-select:hover,
+#page-select:focus {
+    border-color: #f39c12;
+    box-shadow: 0 0 5px rgba(243, 156, 18, 0.2);
+}
+
+#total-count-text {
+    font-size: 13px;
+    font-weight: bold;
+    color: #7f8c8d;
+    background: #f1f4f8;
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+}
+
+/* شريط البحث */
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eef2f5;
+}
+
+#search-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+#search-input:focus {
+    border-color: #1a2a6c;
+    box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+}
+
+.btn-search {
+    background: #1a2a6c;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn-search:hover {
+    background: #2b7a78;
+}
+
+.btn-reset {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-reset:hover {
+    background: #c0392b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* أزرار الإجراءات في جدول المرضى */
+.actions-cell {
+    display: flex;
+    gap: 8px; /* مسافة بين الزرين */
+    justify-content: flex-start;
+}
+
+/* زر السجل الطبي الجديد */
+.btn-record {
+    background: #3498db; /* لون أزرق احترافي */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-record:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+/* تعديل عرض الجدول لضمان ظهور الأزرار بجانب بعضها */
+table {
+    min-width: 1100px; /* زيادة العرض قليلاً */
+}

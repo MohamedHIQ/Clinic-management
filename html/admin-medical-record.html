@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>السجل الطبي للمريض | الإدارة العليا</title>
+        <link rel="stylesheet" href="../assets/css/admin-medical-record.css" />
+    </head>
+    <body>
+        <div class="header">
+            <h2>📂 السجل الطبي الشامل</h2>
+            <button
+                onclick="window.location.href = 'admin-patients.html'"
+                class="btn-back"
+            >
+                العودة لسجل المرضى
+            </button>
+        </div>
+
+        <div class="patient-profile-card">
+            <div class="profile-header">
+                <h3 id="patient-name">جارٍ التحميل...</h3>
+                <span class="patient-id-badge" id="patient-id">...</span>
+            </div>
+            <div class="profile-details">
+                <div class="detail-item">
+                    <span class="detail-label">الجنس:</span
+                    ><span class="detail-value" id="patient-gender">...</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">تاريخ الميلاد:</span
+                    ><span class="detail-value" id="patient-dob">...</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">رقم الهاتف:</span
+                    ><span class="detail-value" id="patient-phone" dir="ltr"
+                        >...</span
+                    >
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">فصيلة الدم:</span
+                    ><span class="detail-value blood-badge" id="patient-blood"
+                        >...</span
+                    >
+                </div>
+            </div>
+            <div class="allergies-section">
+                <span class="detail-label" style="color: #c0392b"
+                    >⚠️ الحساسية الطبية:</span
+                >
+                <p class="detail-value" id="patient-allergies">
+                    لا توجد سجلات حساسية.
+                </p>
+            </div>
+        </div>
+
+        <h3 class="section-title">🏥 تاريخ الزيارات والفحوصات</h3>
+        <div class="medical-history-container" id="medical-history-list">
+            <div class="loading-msg">جارٍ جلب السجلات الطبية... ⏳</div>
+        </div>
+
+        <div
+            class="pagination-container"
+            id="pagination-container"
+            style="display: none"
+        >
+            <div>
+                <label for="page-select">رقم الصفحة:</label>
+                <select id="page-select">
+                    <option value="1">الصفحة 1</option>
+                </select>
+            </div>
+            <div id="total-count-text">إجمالي الزيارات: 0</div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../assets/js/supabase.js"></script>
+        <script src="../assets/js/admin-medical-record.js"></script>
+    </body>
+</html>

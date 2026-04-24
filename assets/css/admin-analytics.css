@@ -1,0 +1,170 @@
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: #eef2f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #1a2a6c, #112b3c, #2b7a78);
+    color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-bottom: 4px solid #f39c12;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.btn-back {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background: #ffffff;
+    color: #1a2a6c;
+}
+
+/* =========================================
+   تنسيقات بطاقات الإحصائيات (KPIs)
+   ========================================= */
+.kpi-grid {
+    display: grid;
+    /* جعلنا البطاقات تتجاوب بشكل ممتاز مع الشاشات وتصطف كـ 3 في كل صف تقريباً */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f5;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    border-top: 4px solid transparent;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid #1a2a6c;
+}
+
+/* 🎯 تنسيق أيقونات الـ SVG المدمجة */
+.kpi-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 20px;
+    background: #f1f4f8; /* خلفية ناعمة جداً خلف الأيقونة */
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.kpi-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: #1a2a6c; /* اللون الملكي */
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: all 0.3s ease;
+}
+
+/* تأثير التمرير للأيقونة */
+.kpi-card:hover .kpi-icon {
+    background: #fff8e1;
+    border-color: #f39c12;
+}
+
+.kpi-card:hover .kpi-icon svg {
+    stroke: #f39c12; /* ذهبي عند التمرير */
+    transform: scale(1.1);
+}
+
+.kpi-info {
+    flex-grow: 1;
+}
+
+.kpi-label {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.kpi-value {
+    margin: 5px 0 0 0;
+    color: #112b3c;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* =========================================
+   تنسيقات جدول النشاط الأخير
+   ========================================= */
+.recent-activity-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.section-title {
+    margin-top: 0;
+    color: #1a2a6c;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.recent-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.recent-table th,
+.recent-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eef2f5;
+}
+
+.recent-table th {
+    background-color: #f8fafc;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.recent-table td {
+    color: #34495e;
+    font-size: 14px;
+}
+.recent-table tr:hover {
+    background-color: #f1f4f8;
+}

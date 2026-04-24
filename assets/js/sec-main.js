@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (logoutBtn) {
         logoutBtn.addEventListener("click", async () => {
             await db.auth.signOut();
-            localStorage.removeItem("clinic_user_name");
+            localStorage.clear();
             window.location.href = "login.html";
         });
     }
